@@ -9,3 +9,5 @@ What they check: hashes, signatures and key exchange against published examples 
     node --test
 
 Every file here was written for this purpose. There is nothing secret in it.
+
+Made by AEGIS Labs.
