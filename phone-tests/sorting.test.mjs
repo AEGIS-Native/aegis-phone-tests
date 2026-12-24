@@ -1,0 +1,7 @@
+// Lists, maps and sorting: order, stability, and many keys.
+import assert from "node:assert/strict"; import test from "node:test";
+let x = 1; const next = () => (x = Math.imul(x, 48271) >>> 0) || (x = 1);
+test("sorting is right and keeps the order of equals, 100 lists", () => { for (let n = 0; n < 100; n++) { const list = Array.from({ length: n * 20 }, (_, i) => ({ k: next() % 17, i })); const out = list.toSorted((a, b) => a.k - b.k); for (let i = 1; i < out.length; i++) assert.ok(out[i - 1].k < out[i].k || (out[i - 1].k === out[i].k && out[i - 1].i < out[i].i)); assert.equal(out.length, list.length); } });
+test("numbers in typed lists are sorted as numbers", () => { const f = Float64Array.from([3, -1, 0, -0, 10, 2]); f.sort(); assert.ok(Object.is(f[1], -0) && Object.is(f[2], 0)); assert.deepEqual([3, 10, 2].sort(), [10, 2, 3]); });
+test("a map with 100,000 keys: put in, taken out, order kept", () => { const m = new Map(); for (let i = 0; i < 100_000; i++) m.set("k" + i, i); for (let i = 0; i < 100_000; i += 2) m.delete("k" + i); assert.equal(m.size, 50_000); let last = -1; for (const v of m.values()) { assert.ok(v > last && v % 2 === 1); last = v; } });
+test("sets, groups and copies", () => { assert.deepEqual([...new Set([1, 2, 3]).intersection(new Set([2, 3, 4]))], [2, 3]); assert.deepEqual({ ...Object.groupBy([1, 2, 3], (n) => (n % 2 ? "odd" : "even")) }, { odd: [1, 3], even: [2] }); const a = { d: new Date(0), m: new Map([[1, { z: 1n }]]) }; a.self = a; const b = structuredClone(a); assert.ok(b !== a && b.self === b && b.m.get(1).z === 1n); });

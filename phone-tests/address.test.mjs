@@ -1,0 +1,6 @@
+// Addresses (URL) by the rules of the web, and paths.
+import assert from "node:assert/strict"; import test from "node:test"; import path from "node:path"; import { fileURLToPath, pathToFileURL } from "node:url";
+test("parts, dots, default ports, other scripts", () => { const u = new URL("../b/./c?x=1&x=2#z", "HTTPS://EXAMPLE.org:443/a/d/e"); assert.equal(u.href, "https://example.org/a/b/c?x=1&x=2#z"); assert.deepEqual(u.searchParams.getAll("x"), ["1", "2"]); assert.equal(new URL("https://münchen.example/ä").href, "https://xn--mnchen-3ya.example/%C3%A4"); assert.equal(new URL("http://0x7f.1/").hostname, "127.0.0.1"); });
+test("what is no address is refused", () => { for (const bad of ["", "x", "http://", "http://a b/", "http://[::1", "https://exa%23mple.org"]) assert.throws(() => new URL(bad), { code: "ERR_INVALID_URL" }, bad); assert.equal(URL.canParse("https://a/"), true); });
+test("a form's words there and back", () => { const p = new URLSearchParams({ a: "1 & 2", "한": "글+" }); assert.equal(p.toString(), "a=1+%26+2&%ED%95%9C=%EA%B8%80%2B"); assert.deepEqual([...new URLSearchParams(p.toString())], [["a", "1 & 2"], ["한", "글+"]]); });
+test("paths", () => { assert.equal(path.posix.normalize("/a/../b//c/."), "/b/c"); assert.equal(path.posix.relative("/a/b/c", "/a/d"), "../../d"); assert.equal(fileURLToPath(pathToFileURL("/a b/한.txt")), "/a b/한.txt"); });

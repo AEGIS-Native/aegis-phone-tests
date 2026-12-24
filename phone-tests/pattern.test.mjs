@@ -1,0 +1,5 @@
+// Patterns (regular expressions). This Node.js runs without a compiler for them, so they go another way than on a desktop.
+import assert from "node:assert/strict"; import test from "node:test";
+test("names, looks ahead and behind, letters of a script", () => { assert.deepEqual({ .../(?<y>\d{4})-(?<m>\d\d)/.exec("on 2026-12").groups }, { y: "2026", m: "12" }); assert.deepEqual("a1b22c333".match(/(?<=[a-z])\d+(?=[a-z]|$)/g), ["1", "22", "333"]); assert.deepEqual("abc 한글 де".match(/\p{Script=Hangul}+/gu), ["한글"]); assert.ok(/^(\w)(\w)\2\1$/.test("abba")); });
+test("sticky, all matches, and replacing by a function", () => { const r = /\d/y; r.lastIndex = 1; assert.ok(r.test("a1")); assert.ok(!r.test("a1a")); assert.equal([..."x=1;y=2".matchAll(/(\w)=(\d)/g)].map((m) => m[1] + m[2]).join(), "x1,y2"); assert.equal("one two".replace(/\w+/g, (w, at) => w.length + at), "3 7"); });
+test("one pattern over a long text finds each place", () => { const text = "aab".repeat(20_000); assert.equal(text.match(/a+b/g).length, 20_000); assert.equal(text.replaceAll("b", "").length, 40_000); assert.equal(text.split(/b/).length, 20_001); });
