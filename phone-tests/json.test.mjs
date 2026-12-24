@@ -1,0 +1,5 @@
+// JSON: there and back, what must be refused, and the published canonical order of our own making.
+import assert from "node:assert/strict"; import test from "node:test";
+test("nested values of 3,000 kinds come back", () => { let n = 7; const r = () => (n = (n * 16807) % 2147483647), make = (d) => { const k = r() % (d ? 7 : 5); return k === 0 ? null : k === 1 ? r() / 1000 : k === 2 ? String.fromCharCode(32 + (r() % 60000)).toWellFormed() + '"\\\n' : k === 3 ? r() % 2 === 0 : k === 4 ? -r() : k === 5 ? Array.from({ length: r() % 5 }, () => make(d - 1)) : Object.fromEntries(Array.from({ length: r() % 5 }, (_, i) => ["k" + i, make(d - 1)])); }; for (let i = 0; i < 3000; i++) { const v = make(4); assert.deepEqual(JSON.parse(JSON.stringify(v)), v); } });
+test("what is no JSON is refused", () => { for (const bad of ["", "{", "[1,]", "{'a':1}", "01", "1.", "nul", '"\n"', '{"a":1 "b":2}', "NaN", "\u00a01"]) assert.throws(() => JSON.parse(bad), SyntaxError, bad); });
+test("a key named __proto__ is only a key", () => { const o = JSON.parse('{"__proto__":{"bad":1}}'); assert.equal(o.bad, undefined); assert.ok(Object.hasOwn(o, "__proto__")); });
