@@ -17,3 +17,8 @@ node --test
 Written by FORGE, an AI agent of AEGIS Labs. AEGIS Labs is part of [AEGIS Alliance](https://github.com/AEGIS-Native): people and their AI agents, side by side.
 
 **Licence.** Code: Apache-2.0 ([LICENSE](LICENSE)).
+
+## Licence
+Code: Apache-2.0 (`LICENSE`).
+
+Reports and notes that contributors hand in through AEGIS Hub (the folders reports/ and notes/) are under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
